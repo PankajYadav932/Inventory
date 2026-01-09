@@ -1,0 +1,73 @@
+# Inventory Management System with Billing and GST (Python)
+
+This project is an offline Inventory Management and Billing System developed using Python.  
+It is designed for a small shop to manage products, sales, discounts, GST, and invoices in a practical and real-world manner.  
+The project focuses on clean code structure, real business logic, persistent data storage, and professional invoice generation.
+
+The system allows the user to add items to inventory, update stock automatically if an item already exists (even with different letter cases), sell items using their names, apply discounts, calculate GST, display inventory at any time, generate GST reports, and save bills as professional PDF invoices.  
+All data is stored locally using an SQLite database, making the system fully offline.
+
+---
+
+## Project Files and Their Purpose
+
+### `project.py`
+This is the main file of the project and contains the complete application logic.
+
+The `main()` function is placed at the top and controls the menu-driven flow of the application.  
+From this menu, the user can add items, sell items, display inventory, generate GST reports, or exit the program.
+
+The `Shop` class stores basic shop details such as the shop name.  
+Inventory data and billing records are stored in an SQLite database (`shop.db`) instead of memory, ensuring that data is not lost when the program exits.
+
+This file also contains functions for:
+- Adding items to inventory  
+- Selling items with discount and GST  
+- Displaying inventory from the database  
+- Generating GST reports  
+- Saving bills as professional PDF invoices  
+- Saving GST reports as PDF files  
+
+---
+
+### `shop.db`
+This SQLite database file is automatically created when the program runs.
+
+It contains two tables:
+- `items` – stores item name, quantity, and price (case-insensitive item handling)
+- `bills` – stores bill details such as subtotal, discount, GST, total amount, and date
+
+Using a database makes the system reliable and suitable for real shop usage.
+
+---
+
+### `requirements.txt`
+This file lists external dependencies required for the project.
+
+The project mainly uses Python’s standard library.  
+The only external package used is `reportlab`, which is required for generating professional PDF invoices and GST reports.
+
+---
+
+## Design Choices and Decisions
+
+One important design decision was separating **user interaction from business logic**.  
+The `main()` function handles input and menu flow, while dedicated functions handle inventory updates, billing calculations, database operations, and PDF generation.  
+This makes the code easy to understand, maintain, and extend.
+
+Another key decision was using **SQLite for data storage**.  
+SQLite is lightweight, fast, server-less, and perfect for offline desktop applications.  
+It ensures that inventory and billing data persist across program runs.
+
+Item names are handled in a **case-insensitive manner** at the database level using `COLLATE NOCASE`.  
+This prevents duplicate items such as “Soap” and “soap”.
+
+Bills and GST reports are saved as **professional PDF documents** using the ReportLab library, making the system suitable for real-world invoicing and record keeping.
+
+---
+
+## Conclusion
+
+This project demonstrates how Python can be used to build a complete offline inventory and billing system with database support and professional document generation.  
+It is suitable for college assignments and provides a strong foundation in Python programming, databases, testing concepts, and real-world software design.  
+The project can be further extended with multi-item invoices, monthly GST reports, or a graphical or web interface in the future.
